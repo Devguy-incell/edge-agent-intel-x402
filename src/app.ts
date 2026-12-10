@@ -44,10 +44,36 @@ export function createApp(env: WorkerEnv = {}, options: AppOptions = {}) {
         x402: "/.well-known/x402.json",
         openapi: "/openapi.json",
         mcp: "/mcp",
+        llmsTxt: "/llms.txt",
         health: "/health",
       },
     })
   );
+
+  app.get("/llms.txt", (c) => {
+    const base = env.PUBLIC_BASE_URL || new URL(c.req.url).origin;
+    const lines = [
+      "# Edge Agent Web-Intel & AgentSafe Pre-Flight (x402 + MCP)",
+      "",
+      `> Zero-KYC pay-per-call HTTP 402 (USDC on Base ${network}) & MCP discovery server on Cloudflare Workers.`,
+      "",
+      "## Discovery",
+      `- x402 Manifest: ${base}/.well-known/x402.json`,
+      `- OpenAPI 3.1: ${base}/openapi.json`,
+      `- MCP Streamable HTTP: ${base}/mcp`,
+      `- Health: ${base}/health`,
+      "",
+      "## Paid Endpoints (GET & POST)",
+      ...endpointsCatalog.map((ep) => `- ${ep.method} ${base}${ep.path} ($${ep.priceUsd} USDC): ${ep.description}`),
+      "",
+      "## Payment Protocol",
+      `- Network: ${network} (USDC 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913)`,
+      `- PayTo: ${payTo}`,
+      `- Facilitator: ${facilitatorUrl}`,
+      "",
+    ];
+    return c.text(lines.join("\n"));
+  });
 
   app.post("/mcp", (c) => {
     const base = env.PUBLIC_BASE_URL || new URL(c.req.url).origin;

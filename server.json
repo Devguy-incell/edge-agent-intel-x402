@@ -1,0 +1,16 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Devguy-incell/edge-agent-intel-x402",
+  "description": "Zero-KYC x402 & MCP server on Cloudflare Workers providing 6 pay-per-call web-intel and pre-flight safety tools (USDC on Base).",
+  "repository": {
+    "url": "https://github.com/Devguy-incell/edge-agent-intel-x402",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://edge-agent-intel-x402.gangsterswiftkter.workers.dev/mcp"
+    }
+  ]
+}

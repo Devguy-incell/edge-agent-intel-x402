@@ -108,6 +108,12 @@ describe("Free discovery & health endpoints", () => {
     assert.equal(mcpListRes.status, 200);
     const mcpList = (await mcpListRes.json()) as { result: { tools: Array<{ name: string }> } };
     assert.equal(mcpList.result.tools.length, 6);
+
+    const llmsRes = await app.request("/llms.txt");
+    assert.equal(llmsRes.status, 200);
+    const llmsBody = await llmsRes.text();
+    assert.match(llmsBody, /\/v1\/read/);
+    assert.match(llmsBody, /\/mcp/);
   });
 
   it("fails closed with 503 if X402_PAY_TO is unset", async () => {
