@@ -53,6 +53,8 @@ console.log(await res.json());
 ## Companion Apify Store Actors
 - [Fast Site Tech-Stack, DNS & AI-SEO Enricher](https://apify.com/ample_katrina_mna/fast-site-techstack-dns-aiseo-enricher)
 - [Bulk Domain Availability, RDAP Expiry & DNS Security Checker](https://apify.com/ample_katrina_mna/bulk-domain-availability-rdap-dns-checker)
+- [Fast Sitemap SEO & AI-GEO Readiness Auditor](https://apify.com/ample_katrina_mna/fast-sitemap-seo-geo-ai-auditor)
+- [Fast Website Contact, Email & Social Extractor](https://apify.com/ample_katrina_mna/fast-website-contact-social-extractor)
 
 ## Local Verification
 
