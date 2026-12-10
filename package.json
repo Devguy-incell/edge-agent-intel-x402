@@ -1,0 +1,25 @@
+{
+  "name": "edge-x402-api",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Zero-KYC Edge Agent Web-Intel & AgentSafe Pre-Flight x402 API on Cloudflare Workers",
+  "main": "src/index.ts",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "tsc -p tsconfig.build.json",
+    "test": "npm run build && node --test dist/test/*.test.js",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "dependencies": {
+    "@x402/core": "^2.33.0",
+    "@x402/evm": "^2.33.0",
+    "@x402/extensions": "^2.33.0",
+    "@x402/hono": "^2.33.0",
+    "hono": "^4.13.24"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20261201.0",
+    "typescript": "^5.9.3"
+  }
+}

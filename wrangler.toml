@@ -1,0 +1,10 @@
+name = "edge-agent-intel-x402"
+main = "src/index.ts"
+compatibility_date = "2026-06-01"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+X402_NETWORK = "eip155:8453"
+X402_FACILITATOR_URL = "https://facilitator.payai.network"
+X402_PAY_TO = "0xE1d53EAd9742c736dB9D8187279DF9D77485351B"
+PUBLIC_BASE_URL = "https://edge-agent-intel-x402.gangsterswiftkter.workers.dev"
